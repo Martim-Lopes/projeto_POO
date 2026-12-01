@@ -1,5 +1,4 @@
 package pt.iscte.poo.game;
-
 import java.awt.event.KeyEvent;
 import java.io.File;
 import objects.Baba;

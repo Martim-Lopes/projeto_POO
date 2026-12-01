@@ -8,11 +8,11 @@ public enum RoomObjects {
 
     BABA("baba"){
         @Override
-        public GameObject create(Point2D pos, String direction) {
+        public GameObject create(Point2D position, String direction) {
             if (direction == null || direction.isEmpty()) {
                 throw new IllegalArgumentException("Direcao em falta para criar Baba");
             }
-            return new Baba(pos, direction);
+            return new Baba(position, direction);
         }
     },
     ROCK("rock"){
@@ -67,6 +67,21 @@ public enum RoomObjects {
         @Override
         public GameObject create(Point2D position, String direction) {
             return new WordStop(position);
+        }
+    },
+    ACID("acid") {
+        @Override
+        public GameObject create(Point2D position, String direction) {
+            return new Acid(position);
+        }
+    },
+    GHOST("ghost") {
+        @Override
+        public GameObject create(Point2D position, String direction) {
+            if (direction == null || direction.isEmpty()) {
+                throw new IllegalArgumentException("Direcao em falta para criar Baba");
+            }
+            return new Baba(position, direction);
         }
     };
 

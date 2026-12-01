@@ -1,5 +1,6 @@
 package pt.iscte.poo.game;
 
+import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -14,6 +15,7 @@ public class Room {
     private final List<GameObject> objects;
     private String roomName;
     private Baba player;
+    private Ghost ghost;
     private int cols;
     private int rows;
     private boolean win = false;
@@ -109,6 +111,7 @@ public class Room {
     public Baba getPlayer() {
         return player;
     }
+    public Ghost getGhost(){return ghost;}
 
     public List<GameObject> getObject(Point2D position) {
         List<GameObject> get = new ArrayList<>();
@@ -121,7 +124,7 @@ public class Room {
     }
 
     public boolean canMove(Point2D position) {
-        if (isWithinBounds(position)) {
+        if (!isWithinBounds(position)) {
             return false;
         }
         for (GameObject obj : getObject(position)) {

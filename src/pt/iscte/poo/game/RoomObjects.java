@@ -81,7 +81,7 @@ public enum RoomObjects {
             if (direction == null || direction.isEmpty()) {
                 throw new IllegalArgumentException("Direcao em falta para criar Baba");
             }
-            return new Baba(position, direction);
+            return new Ghost(position, direction);
         }
     };
 

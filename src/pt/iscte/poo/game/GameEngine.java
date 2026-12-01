@@ -2,6 +2,7 @@ package pt.iscte.poo.game;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import objects.Baba;
+import objects.Ghost;
 import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.observer.Observed;
 import pt.iscte.poo.observer.Observer;
@@ -50,6 +51,7 @@ public class GameEngine implements Observer {
                 Direction d = Direction.directionFor(k);
                 if (getPlayer().move(d, currentRoom)) {
                     totalMoves++;
+                    getGhost().move(d, currentRoom);
                     if (currentRoom.hasContradiction()) {
                         //ver se as regras das palavras são contraditórias ou se estão repetidas
                         restart("Morreste", "Não é permitido ter duas condições em simultâneo");
@@ -94,6 +96,8 @@ public class GameEngine implements Observer {
     public Baba getPlayer() {
         return currentRoom.getPlayer();
     }
+
+    public Ghost getGhost(){ return  currentRoom.getGhost();}
 
     public Room getCurrentRoom() {
         return currentRoom;

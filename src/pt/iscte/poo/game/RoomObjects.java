@@ -79,9 +79,9 @@ public enum RoomObjects {
         @Override
         public GameObject create(Point2D position, String direction) {
             if (direction == null || direction.isEmpty()) {
-                throw new IllegalArgumentException("Direcao em falta para criar Baba");
+                throw new IllegalArgumentException("Direcao em falta para criar Ghost");
             }
-            return new Baba(position, direction);
+            return new Ghost(position, direction);
         }
     };
 

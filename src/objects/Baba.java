@@ -50,49 +50,43 @@ public class Baba extends GameObject {
         while (room.canPush(cursor)) {
             Pushable push = room.getPushableObject(cursor);
             //pedra seguida de acido?
-            if (push instanceof Acid && !chain.isEmpty() && chain.get(chain.size() - 1) instanceof Rock) {
-                melted = (Rock) chain.remove(chain.size() - 1);
-                break;
+            if (!chain.isEmpty()) {
+                Pushable previous = chain.get(chain.size() - 1);
+                // Pedra contra Acido: a pedra e removida e o acido fica parado
+                if (previous instanceof Rock && push instanceof Acid) {
+                    melted = (Rock) chain.remove(chain.size() - 1);
+                    break;
+                }
+                // Acido contra Pedra: a pedra e removida e o acido ocupa o seu lugar
+                if (previous instanceof Acid && push instanceof Rock) {
+                    melted = (Rock) push;
+                    break;
+                }
             }
-
             if (push instanceof WordObject) {
                 consecutiveWords++;
                 if (consecutiveWords > 1) {
                     break;
                 }
-            }
-            else{
+            } else {
                 consecutiveWords = 0;
             }
             chain.add(push);
             cursor = cursor.plus(d.asVector());
         }
         // Pedra contra ácido: a pedra é removida e o ácido não se move
-        if (melted != null) {
+        if (melted != null || (!chain.isEmpty() && room.canMove(cursor))) {
             for (int i = 0; i < chain.size(); i++) {
                 Pushable obj = chain.get(i);
                 obj.setPosition(obj.getPosition().plus(d.asVector()));
                 obj.onPushed(i == 0);
             }
-            room.removeObject(melted);
-            room.handleHoleInteractions(chain);
-            room.updateRules();
-            setPosition(next);
-            room.triggerInteractions(next);
-            return true;
-        }
-        if (!chain.isEmpty() && room.canMove(cursor)) {
-            // utilizar for com i em vez de : porque assim podemos usar o i == 0 no onPushed
-            for (int i = 0; i < chain.size(); i++) {
-                Pushable obj = chain.get(i);
-                obj.setPosition(obj.getPosition().plus(d.asVector()));
-                // i == 0 significa que e a primeira posicao. Se for a primeira posicao significa que foi empurrado diretamente pelo baba
-                obj.onPushed(i == 0);
+            if (melted != null) {
+                room.removeObject(melted);
             }
             room.handleHoleInteractions(chain);
             room.handleAcidInteractions(chain);
-            if(!isAlive())
-                return true;
+            if(!isAlive()) return false;
             room.updateRules();
             setPosition(next);
             room.triggerInteractions(next);

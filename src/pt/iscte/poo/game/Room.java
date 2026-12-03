@@ -1,5 +1,6 @@
 package pt.iscte.poo.game;
 
+import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -11,7 +12,7 @@ import pt.iscte.poo.utils.Point2D;
 
 public class Room {
 
-    private List<GameObject> objects;
+    private final List<GameObject> objects;
     private String roomName;
     private Baba player;
     private int cols;
@@ -121,7 +122,7 @@ public class Room {
     }
 
     public boolean canMove(Point2D position) {
-        if (position.getX() < 0 || position.getX() >= cols || position.getY() >= rows || position.getY() < 0) {
+        if (!isWithinBounds(position)) {
             return false;
         }
         for (GameObject obj : getObject(position)) {
@@ -130,6 +131,35 @@ public class Room {
             }
         }
         return true;
+    }
+
+    public boolean canGhostPass(Point2D position) {
+        if (!isWithinBounds(position)) {
+            return false;
+        }
+        for (GameObject obj : getObject(position)) {
+            if (obj instanceof Box && !obj.isPassable()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public void handleGhostInteractions(Ghost ghost) {
+        for (GameObject obj : getObject(ghost.getPosition())) {
+            if (obj instanceof Hole) {
+                removeObject(ghost);
+                return;
+            }
+            if (obj instanceof Baba || obj instanceof Flag) {
+                killPlayer();
+                return;
+            }
+        }
+    }
+
+    public boolean isWithinBounds(Point2D p) {
+        return p.getX() >= 0 && p.getX() < cols && p.getY() >= 0 && p.getY() < rows;
     }
 
     public Pushable getPushableObject(Point2D position) {
@@ -145,15 +175,6 @@ public class Room {
 
     public boolean canPush(Point2D position) {
         return getPushableObject(position) != null;
-    }
-
-    public Interactive getInteractiveObject(Point2D position) {
-        for (GameObject obj : getObject(position)) {
-            if (obj instanceof Interactive) {
-                return (Interactive) obj;
-            }
-        }
-        return null;
     }
 
     public void setWin(boolean win) {
@@ -198,7 +219,7 @@ public class Room {
             if(!(p instanceof Acid)){
                 continue;
             }
-            Acid a= (Acid) p;
+            Acid a = (Acid) p;
             if(a.wasDirectPush()) {
                 killPlayer();
                 return;
@@ -210,7 +231,6 @@ public class Room {
             }
         }
     }
-
 
     // Parte das palavras
 
@@ -232,8 +252,7 @@ public class Room {
     // A função apply fica no room para ser mais fácil atualizar as propriedades dos objetos
     private void applyRuleToBoxes() {
         for (GameObject obj : objects) {
-            if (obj instanceof Box) {
-                Box box = (Box) obj;
+            if (obj instanceof Box box) {
                 box.setPassable(true);
                 box.setPushable(false);
                 box.setWin(false);

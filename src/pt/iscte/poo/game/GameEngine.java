@@ -1,8 +1,8 @@
 package pt.iscte.poo.game;
-
 import java.awt.event.KeyEvent;
 import java.io.File;
 import objects.Baba;
+import objects.Ghost;
 import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.observer.Observed;
 import pt.iscte.poo.observer.Observer;

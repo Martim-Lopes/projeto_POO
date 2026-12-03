@@ -131,7 +131,7 @@ public class GameEngine implements Observer {
             nome = nome.replace(";", "").trim();
         }
         List<PlayerScore> scores = new ArrayList<>();
-        File file = new File(ROOMS_DIRECTORY + "scores.txt");
+        File file = new File(ROOMS_DIRECTORY + "/scores.txt");
         if (file.exists()) {
             try (Scanner sc = new Scanner(file)) {
                 while (sc.hasNextLine()) {
@@ -170,7 +170,7 @@ public class GameEngine implements Observer {
         if (!currentRoom.isWin()) {
             return;
         }
-        File nextRoom = new File(ROOMS_DIRECTORY + "room" + (level + 1) + ".txt");
+        File nextRoom = new File(ROOMS_DIRECTORY + "/room" + (level + 1) + ".txt");
         if (nextRoom.exists()) {
             level++;
             loadLevel(level);

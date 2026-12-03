@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Scanner;
 import objects.*;
 import pt.iscte.poo.gui.ImageGUI;
+import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
 public class Room {
@@ -135,7 +136,7 @@ public class Room {
             return false;
         }
         for (GameObject obj : getObject(position)) {
-            if (obj instanceof Box && !obj.isPassable()) {
+            if (!obj.isPassable() && (obj instanceof Baba)) {
                 return false;
             }
         }
@@ -151,6 +152,14 @@ public class Room {
             if (obj instanceof Baba || obj instanceof Flag) {
                 killPlayer();
                 return;
+            }
+        }
+    }
+
+    public void moveGhosts(Direction playerDir) {
+        for (GameObject obj : new ArrayList<>(objects)) {
+            if (obj instanceof Ghost) {
+                ((Ghost) obj).move(playerDir, this);
             }
         }
     }

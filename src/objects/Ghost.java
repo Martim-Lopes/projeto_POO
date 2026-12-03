@@ -49,7 +49,7 @@ public class Ghost extends GameObject implements Interactive {
             }
             for (Pushable obj : chain) {
                 obj.setPosition(obj.getPosition().plus(opposite.asVector()));
-                obj.onPushed(false); // Empurra sempre em seguranca
+                obj.onPushed(false); //não ativa bombas
             }
             room.handleHoleInteractions(chain);
             room.updateRules();

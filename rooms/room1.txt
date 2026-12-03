@@ -29,5 +29,5 @@ wordBox,2,12
 wordIs,3,12
 wordStop,4,12
 acid,5,2
-ghost,5,6,l
+ghost,3,7,l
 

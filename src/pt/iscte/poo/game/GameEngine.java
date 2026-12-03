@@ -61,6 +61,7 @@ public class GameEngine implements Observer {
                 Direction d = Direction.directionFor(k);
                 if (getPlayer().move(d, currentRoom)) {
                     totalMoves++;
+                    currentRoom.moveGhosts(d);
                     if (currentRoom.hasContradiction()) {
                         //ver se as regras das palavras são contraditórias ou se estão repetidas
                         restart("Morreste", "Não é permitido ter duas condições em simultâneo");

@@ -43,7 +43,7 @@ public class Room {
         guiNeedsUpdate = true;
     }
 
-    // Função para se ver é preciso atualizar o mapa. Assim não precisamos de estar sempre a atualizar a mapa
+    // Funcao para se ver e preciso atualizar o mapa. Assim nao precisamos de estar sempre a atualizar a mapa
     public boolean needsGuiUpdate() {
         return guiNeedsUpdate;
     }
@@ -243,13 +243,13 @@ public class Room {
         return null;
     }
 
-    // dá update usando a class rules e depois percorre a lista das rules
+    // da update usando a class rules e depois percorre a lista das rules
     public void updateRules() {
         rules.update(this);
         applyRuleToBoxes();
     }
 
-    // A função apply fica no room para ser mais fácil atualizar as propriedades dos objetos
+    // A funcao apply fica no room para ser mais facil atualizar as propriedades dos objetos
     private void applyRuleToBoxes() {
         for (GameObject obj : objects) {
             if (obj instanceof Box box) {
@@ -276,7 +276,6 @@ public class Room {
 
 
     //funcoes para a bomba
-
     public void onTick() {
         for (GameObject obj : new ArrayList<>(objects)) {
             if (obj instanceof Bomb) {

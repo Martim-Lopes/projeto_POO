@@ -49,7 +49,7 @@ public class Baba extends GameObject {
         Rock melted = null;
         while (room.canPush(cursor)) {
             Pushable push = room.getPushableObject(cursor);
-            //pedra seguida de acido?
+            //pedra seguida de acido
             if (!chain.isEmpty()) {
                 Pushable previous = chain.get(chain.size() - 1);
                 // Pedra contra Acido: a pedra e removida e o acido fica parado
@@ -74,7 +74,7 @@ public class Baba extends GameObject {
             chain.add(push);
             cursor = cursor.plus(d.asVector());
         }
-        // Pedra contra ácido: a pedra é removida e o ácido não se move
+        // Pedra contra acido: a pedra e removida e o acido não se move
         if (melted != null || (!chain.isEmpty() && room.canMove(cursor))) {
             for (int i = 0; i < chain.size(); i++) {
                 Pushable obj = chain.get(i);

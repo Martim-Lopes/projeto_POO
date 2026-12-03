@@ -131,7 +131,7 @@ public class GameEngine implements Observer {
             nome = nome.replace(";", "").trim();
         }
         List<PlayerScore> scores = new ArrayList<>();
-        File file = new File("scores.txt");
+        File file = new File(ROOMS_DIRECTORY + "scores.txt");
         if (file.exists()) {
             try (Scanner sc = new Scanner(file)) {
                 while (sc.hasNextLine()) {
@@ -164,7 +164,6 @@ public class GameEngine implements Observer {
             sb.append(i + 1).append(". ").append(scores.get(i)).append("\n");
         }
         ImageGUI.getInstance().showMessage("Highscores", sb.toString());
-        lastTickProcessed = ImageGUI.getInstance().getTicks();
     }
 
     private void handleVictory() {

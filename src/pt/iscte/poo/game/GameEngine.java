@@ -1,6 +1,16 @@
 package pt.iscte.poo.game;
 import java.awt.event.KeyEvent;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.sql.Time;
+import java.time.Duration;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Scanner;
+
 import objects.Baba;
 import objects.Ghost;
 import pt.iscte.poo.gui.ImageGUI;
@@ -18,9 +28,11 @@ public class GameEngine implements Observer {
     private int level = 0;
     private int totalMoves = 0;
     private boolean gameWon = false;
+    private LocalTime start;
 
     private GameEngine() {
         loadLevel(this.level);
+        start = LocalTime.now();
     }
 
     public static GameEngine getInstance() {
@@ -110,11 +122,57 @@ public class GameEngine implements Observer {
 
     }
 
+    private void registTime(){
+        long seconds = Duration.between(start, LocalTime.now()).getSeconds();
+        String nome = ImageGUI.getInstance().askUser("Insira o seu nome:");
+        if (nome == null || nome.trim().isEmpty()) {
+            // se o player nao colocar nome fia anonimo
+            nome = "Anonimo";
+        } else {
+            // tirar o ; do nome porque da confusao depois
+            nome = nome.replace(";", "").trim();
+        }
+        List<PlayerScore> scores = new ArrayList<>();
+        File file = new File("scores.txt");
+        if (file.exists()) {
+            try (Scanner sc = new Scanner(file)) {
+                while (sc.hasNextLine()) {
+                    PlayerScore s = PlayerScore.fromLine(sc.nextLine());
+                    if (s != null) {
+                        scores.add(s);
+                    }
+                }
+            } catch (FileNotFoundException e) {
+                ImageGUI.getInstance().showMessage("Erro", "Erro ao ler o ficheiro de pontuacoes.");
+            }
+        }
+        scores.add(new Score(nome, seconds, totalMoves));
+        scores.sort(scores);
+        if (scores.size() > MAX_SCORES) {
+            scores = new ArrayList<>(scores.subList(0, MAX_SCORES));
+        }
+
+        try (PrintWriter p = new PrintWriter(file)) {
+            for (Score s : scores) {
+                p.println(s.toFileLine());
+            }
+        } catch (FileNotFoundException e) {
+            ImageGUI.getInstance().showMessage("Erro", "Erro ao gravar o ficheiro de pontuacoes.");
+        }
+
+        StringBuilder sb = new StringBuilder("Top 10 Highscores:\n\n");
+        for (int i = 0; i < scores.size(); i++) {
+            sb.append(i + 1).append(". ").append(scores.get(i)).append("\n");
+        }
+        ImageGUI.getInstance().showMessage("Highscores", sb.toString());
+        lastTickProcessed = ImageGUI.getInstance().getTicks();
+    }
+
     private void handleVictory() {
         if (!currentRoom.isWin()) {
             return;
         }
-        File nextRoom = new File("rooms/room" + (level + 1) + ".txt");
+        File nextRoom = new File(ROOMS_DIRECTORY + "room" + (level + 1) + ".txt");
         if (nextRoom.exists()) {
             level++;
             loadLevel(level);
@@ -125,6 +183,7 @@ public class GameEngine implements Observer {
                 updateGUI();
             }
             gameWon = true;
+
             ImageGUI.getInstance().setStatusMessage("Parabens chegaste ao final do jogo | Prime R para reiniciar");
         }
     }

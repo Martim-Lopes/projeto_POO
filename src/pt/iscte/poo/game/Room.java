@@ -59,9 +59,7 @@ public class Room {
     public static Room readRoom(File f) {
         Room r = new Room();
         r.setName(f.getName());
-        try {
-
-            Scanner sc = new Scanner(f);
+        try(Scanner sc = new Scanner(f)) {
 
             String[] s = sc.nextLine().split(",");
             r.cols = Integer.parseInt(s[0].trim());
@@ -100,7 +98,6 @@ public class Room {
                 }
             }
             r.updateRules();
-            sc.close();
         } catch (FileNotFoundException e) {
             ImageGUI.getInstance().showMessage("Erro", "Erro ao ler o quarto: " + f.getName());
         }

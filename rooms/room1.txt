@@ -1,7 +1,7 @@
 23,17
 XXXXXXXXXXXXXXXXXXXXXXX
 XXXg g   XXXXXXXXXXXXXX
-X  Xx A    XXXXXX    XX
+X  Xx     XXXXXX     XX
 X   X    XXXXXXg  g  XX
 X      Xx XXXXXX XX   X
 X  H      XXXXXX      X
@@ -29,3 +29,5 @@ wordBox,2,12
 wordIs,3,12
 wordStop,4,12
 acid,5,2
+ghost,5,6,l
+

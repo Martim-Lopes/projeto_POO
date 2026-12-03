@@ -15,7 +15,6 @@ public class Room {
     private final List<GameObject> objects;
     private String roomName;
     private Baba player;
-    private Ghost ghost;
     private int cols;
     private int rows;
     private boolean win = false;
@@ -111,7 +110,6 @@ public class Room {
     public Baba getPlayer() {
         return player;
     }
-    public Ghost getGhost(){return ghost;}
 
     public List<GameObject> getObject(Point2D position) {
         List<GameObject> get = new ArrayList<>();

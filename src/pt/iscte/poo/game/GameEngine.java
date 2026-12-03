@@ -1,4 +1,5 @@
 package pt.iscte.poo.game;
+
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -6,10 +7,7 @@ import java.io.PrintWriter;
 import java.sql.Time;
 import java.time.Duration;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 import objects.Baba;
 import objects.Ghost;
@@ -122,7 +120,7 @@ public class GameEngine implements Observer {
 
     }
 
-    private void registTime(){
+    private void registTime() {
         long seconds = Duration.between(start, LocalTime.now()).getSeconds();
         String nome = ImageGUI.getInstance().askUser("Insira o seu nome:");
         if (nome == null || nome.trim().isEmpty()) {
@@ -146,20 +144,21 @@ public class GameEngine implements Observer {
                 ImageGUI.getInstance().showMessage("Erro", "Erro ao ler o ficheiro de pontuacoes.");
             }
         }
-        scores.add(new Score(nome, seconds, totalMoves));
-        scores.sort(scores);
-        if (scores.size() > MAX_SCORES) {
-            scores = new ArrayList<>(scores.subList(0, MAX_SCORES));
+        scores.add(new PlayerScore(nome, seconds, totalMoves));
+        Collections.sort(scores);
+        // so apresentar os 10 players com maior score
+        if (scores.size() > 10) {
+            // lista dos top 10
+            scores = new ArrayList<>(scores.subList(0, 10));
         }
-
         try (PrintWriter p = new PrintWriter(file)) {
-            for (Score s : scores) {
+            for (PlayerScore s : scores) {
+                // escrever no ficheiro o top 10
                 p.println(s.toFileLine());
             }
         } catch (FileNotFoundException e) {
             ImageGUI.getInstance().showMessage("Erro", "Erro ao gravar o ficheiro de pontuacoes.");
         }
-
         StringBuilder sb = new StringBuilder("Top 10 Highscores:\n\n");
         for (int i = 0; i < scores.size(); i++) {
             sb.append(i + 1).append(". ").append(scores.get(i)).append("\n");
@@ -183,8 +182,8 @@ public class GameEngine implements Observer {
                 updateGUI();
             }
             gameWon = true;
-
             ImageGUI.getInstance().setStatusMessage("Parabens chegaste ao final do jogo | Prime R para reiniciar");
+            registTime();
         }
     }
 }

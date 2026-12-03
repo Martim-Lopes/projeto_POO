@@ -4,13 +4,11 @@ import java.awt.event.KeyEvent;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
-import java.sql.Time;
 import java.time.Duration;
 import java.time.LocalTime;
 import java.util.*;
 
 import objects.Baba;
-import objects.Ghost;
 import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.observer.Observed;
 import pt.iscte.poo.observer.Observer;
@@ -26,7 +24,7 @@ public class GameEngine implements Observer {
     private int level = 0;
     private int totalMoves = 0;
     private boolean gameWon = false;
-    private LocalTime start;
+    private final LocalTime start;
 
     private GameEngine() {
         loadLevel(this.level);
@@ -40,7 +38,6 @@ public class GameEngine implements Observer {
     public void loadLevel(int level) {
         File file = new File(ROOMS_DIRECTORY + "/room" + level + ".txt");
         currentRoom = Room.readRoom(file);
-        totalMoves = 0;
         updateGUI();
         updateStatusMessage();
     }
@@ -52,7 +49,7 @@ public class GameEngine implements Observer {
             int k = ImageGUI.getInstance().keyPressed();
 
             if (k == KeyEvent.VK_R) {
-                restart("A reiniciar", "O jogo está a reiniciar");
+                restart("", "", false);
                 //está função pode ser util para dar informações ao joogador
                 //ImageGUI.getInstance().showMessage("Teste", "Isto é um teste");
             }
@@ -64,7 +61,7 @@ public class GameEngine implements Observer {
                     currentRoom.moveGhosts(d);
                     if (currentRoom.hasContradiction()) {
                         //ver se as regras das palavras são contraditórias ou se estão repetidas
-                        restart("Morreste", "Não é permitido ter duas condições em simultâneo");
+                        restart("Morreste", "Não é permitido ter duas condições em simultâneo", true);
                     } else if (!gameWon) {
                         updateStatusMessage();
                         handleVictory();
@@ -82,7 +79,7 @@ public class GameEngine implements Observer {
             updateGUI();
         }
         if (currentRoom != null && !getPlayer().isAlive()) {
-            restart("Morreste", "Tem mais cuidado para a próxima!");
+            restart("Morreste", "Tem mais cuidado para a próxima!", true);
         }
         ImageGUI.getInstance().update();
     }
@@ -111,13 +108,15 @@ public class GameEngine implements Observer {
         return currentRoom;
     }
 
-    public void restart(String messageTitle, String message) {
+    public void restart(String messageTitle, String message, Boolean printMsg) {
         if (gameWon) {
             level = 0;
             gameWon = false;
         }
         loadLevel(this.level);
-        ImageGUI.getInstance().showMessage(messageTitle, message);
+        if (printMsg) {
+            ImageGUI.getInstance().showMessage(messageTitle, message);
+        }
 
     }
 

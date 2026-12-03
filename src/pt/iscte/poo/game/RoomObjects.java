@@ -1,7 +1,6 @@
 package pt.iscte.poo.game;
 
 import objects.*;
-import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
 public enum RoomObjects {
@@ -82,6 +81,11 @@ public enum RoomObjects {
                 throw new IllegalArgumentException("Direcao em falta para criar Ghost");
             }
             return new Ghost(position, direction);
+        }
+    },
+    MONSTER("monster"){
+        @Override
+        public GameObject create(Point2D position, String direction) {return new Monster(position);
         }
     };
 

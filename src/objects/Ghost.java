@@ -32,7 +32,7 @@ public class Ghost extends GameObject implements Interactive {
         direction = letterFor(opposite);
         Point2D next = getPosition().plus(opposite.asVector());
 
-        if (!room.isWithinBounds(next)) {
+        if (!room.canGhostPass(next)) {
             return false;
         }
 

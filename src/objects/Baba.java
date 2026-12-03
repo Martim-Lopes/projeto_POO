@@ -55,12 +55,12 @@ public class Baba extends GameObject {
                 // Pedra contra Acido: a pedra e removida e o acido fica parado
                 if (previous instanceof Rock && push instanceof Acid) {
                     melted = (Rock) chain.remove(chain.size() - 1);
-                    return false;
+                    break;
                 }
                 // Acido contra Pedra: a pedra e removida e o acido ocupa o seu lugar
                 if (previous instanceof Acid && push instanceof Rock) {
                     melted = (Rock) push;
-                    return false;
+                    break;
                 }
             }
             if (push instanceof WordObject) {

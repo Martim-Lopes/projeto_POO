@@ -281,11 +281,15 @@ public class Room {
     }
 
 
-    //funcoes para a bomba
+    //funcoes para a bomba e para o monstro
+    // a cada tick o monstro mexe se e verifca se a bomba foi ativada
+
     public void onTick() {
         for (GameObject obj : new ArrayList<>(objects)) {
             if (obj instanceof Bomb) {
                 ((Bomb) obj).ticks(this);
+            } else if (obj instanceof Monster) {
+                ((Monster) obj).onTick(this);
             }
         }
     }

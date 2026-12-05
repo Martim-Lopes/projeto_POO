@@ -5,7 +5,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.time.Duration;
-import java.time.LocalTime;
+import java.time.Instant;
 import java.util.*;
 
 import objects.Baba;
@@ -23,12 +23,15 @@ public class GameEngine implements Observer {
     private int lastTickProcessed = 0;
     private int level = 0;
     private int totalMoves = 0;
+    private int moves = 0;
     private boolean gameWon = false;
-    private final LocalTime start;
+    private Instant start;
+
+
 
     private GameEngine() {
+        start = Instant.now();
         loadLevel(this.level);
-        start = LocalTime.now();
     }
 
     public static GameEngine getInstance() {
@@ -38,6 +41,9 @@ public class GameEngine implements Observer {
     public void loadLevel(int level) {
         File file = new File(ROOMS_DIRECTORY + "/room" + level + ".txt");
         currentRoom = Room.readRoom(file);
+        moves=0;
+        // o monster assim nao acumula movimentos enquanto o nivel esta a carregar
+        lastTickProcessed = ImageGUI.getInstance().getTicks();
         updateGUI();
         updateStatusMessage();
     }
@@ -49,21 +55,21 @@ public class GameEngine implements Observer {
             int k = ImageGUI.getInstance().keyPressed();
 
             if (k == KeyEvent.VK_R) {
+                // ao carregar no R tiramos os moves feitos nesse nivel
+                totalMoves = totalMoves - moves;
                 restart("", "", false);
-                //está função pode ser util para dar informações ao joogador
-                //ImageGUI.getInstance().showMessage("Teste", "Isto é um teste");
             }
 
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k);
                 if (getPlayer().move(d, currentRoom)) {
                     totalMoves++;
+                    moves++;
                     currentRoom.moveGhosts(d);
                     if (currentRoom.hasContradiction()) {
                         //ver se as regras das palavras são contraditórias ou se estão repetidas
                         restart("Morreste", "Não é permitido ter duas condições em simultâneo", true);
                     } else if (!gameWon) {
-                        updateStatusMessage();
                         handleVictory();
                     }
                 }
@@ -72,14 +78,21 @@ public class GameEngine implements Observer {
         int t = ImageGUI.getInstance().getTicks();
         while (lastTickProcessed < t) {
             processTick();
-            currentRoom.onTick();
+            //atualizar os objetos que atualizam a cada tick
+            if (!gameWon && currentRoom != null) {
+                currentRoom.onTick();
+            }
         }
         // ver se é preciso atualizar
         if (currentRoom != null && currentRoom.needsGuiUpdate()) {
             updateGUI();
         }
+        // reinicar quando o jogador morre
         if (currentRoom != null && !getPlayer().isAlive()) {
             restart("Morreste", "Tem mais cuidado para a próxima!", true);
+        }
+        if (!gameWon) {
+            updateStatusMessage();
         }
         ImageGUI.getInstance().update();
     }
@@ -97,7 +110,8 @@ public class GameEngine implements Observer {
     }
 
     private void updateStatusMessage() {
-        ImageGUI.getInstance().setStatusMessage("Level " + level + " | Total moves: " + totalMoves + " | R: reiniciar");
+        long seconds = Duration.between(start, Instant.now()).getSeconds();
+        ImageGUI.getInstance().setStatusMessage("Level " + level + " | Movimentos: " + moves + " | Total; " + totalMoves + " | R: reiniciar | Tempo: " + seconds);
     }
 
     public Baba getPlayer() {
@@ -109,19 +123,22 @@ public class GameEngine implements Observer {
     }
 
     public void restart(String messageTitle, String message, Boolean printMsg) {
+        if (printMsg) {
+            updateGUI();
+            ImageGUI.getInstance().update();
+            ImageGUI.getInstance().showMessage(messageTitle, message);
+        }
         if (gameWon) {
             level = 0;
+            totalMoves = 0;
+            start = Instant.now();
             gameWon = false;
         }
         loadLevel(this.level);
-        if (printMsg) {
-            ImageGUI.getInstance().showMessage(messageTitle, message);
-        }
-
     }
 
     private void registTime() {
-        long seconds = Duration.between(start, LocalTime.now()).getSeconds();
+        long seconds = Duration.between(start, Instant.now()).getSeconds();
         String nome = ImageGUI.getInstance().askUser("Insira o seu nome:");
         if (nome == null || nome.trim().isEmpty()) {
             // se o player nao colocar nome fia anonimo

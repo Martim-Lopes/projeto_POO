@@ -136,7 +136,7 @@ public class Room {
             return false;
         }
         for (GameObject obj : getObject(position)) {
-            if (!obj.isPassable() && (obj instanceof Baba)) {
+            if (obj instanceof Box && !obj.isPassable() && !((Box) obj).canBePushed(this)) {
                 return false;
             }
         }

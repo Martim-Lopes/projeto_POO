@@ -119,6 +119,9 @@ public class Room {
                 }
                 r.addObject(obj);
                 if (obj instanceof Baba) {
+                    if (r.player != null) {
+                        throw new IllegalArgumentException("So pode haver um baba: " + line);
+                    }
                     r.player = (Baba) obj;
                 }
             }

@@ -71,8 +71,8 @@ public class GameEngine implements Observer {
                     moves++;
                     currentRoom.moveGhosts(d);
                     if (currentRoom.hasContradiction()) {
-                        //ver se as regras das palavras são contraditórias ou se estão repetidas
-                        restart("Morreste", "Não é permitido ter duas condições em simultâneo", true);
+                        //ver se as regras das palavras são contraditorias ou se estao repetidas
+                        restart("Regra contraditoria", "Nao e permitido ter duas condicoes em simultaneo!", true);
                     } else if (!gameWon) {
                         handleVictory();
                     }
@@ -87,13 +87,13 @@ public class GameEngine implements Observer {
                 currentRoom.onTick();
             }
         }
-        // ver se é preciso atualizar
+        // ver se e preciso atualizar
         if (currentRoom != null && currentRoom.needsGuiUpdate()) {
             updateGUI();
         }
         // reinicar quando o jogador morre
         if (currentRoom != null && !getPlayer().isAlive()) {
-            restart("Morreste", "Tem mais cuidado para a próxima!", true);
+            restart("Morreste", "Tem mais cuidado para a proxima!", true);
         }
         if (!gameWon) {
             updateStatusMessage();
@@ -129,7 +129,7 @@ public class GameEngine implements Observer {
     }
 
     // reinicia um nivel e imprime ou nao uma mensagem com um aviso, por exemplo que morreste
-    public void restart(String messageTitle, String message, Boolean printMsg) {
+    public void restart(String messageTitle, String message, boolean printMsg) {
         if (printMsg) {
             updateGUI();
             ImageGUI.getInstance().update();

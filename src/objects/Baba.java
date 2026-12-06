@@ -78,7 +78,7 @@ public class Baba extends GameObject {
             chain.add(push);
             cursor = cursor.plus(d.asVector());
         }
-        // Pedra contra acido: a pedra e removida e o acido não se move
+        // Pedra contra acido: a pedra e removida e o acido nao se move
         if (melted != null || (!chain.isEmpty() && room.canMove(cursor))) {
             for (int i = 0; i < chain.size(); i++) {
                 Pushable obj = chain.get(i);

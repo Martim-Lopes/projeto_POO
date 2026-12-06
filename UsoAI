@@ -1,0 +1,37 @@
+                    Relatório sobre o uso de AI
+João Alves, Martim Lopes - grupo FG15
+
+1. Monster
+No nosso projeto temos um objeto monster que se move de acordo com o Baba.
+O código para a movimentação desse objeto foi realizado através da ajuda de IA,
+dando o exemplo das regras de movimento de um dos fantasmas no jogo PacMan.
+Em cada passo, olha para as casas vizinhas e escolhe a que fica mais perto do Baba (distancia em linha reta).
+Nunca inverte a marcha, exceto num beco sem saída. Se duas casas empatarem, a prioridade é: cima, esquerda,
+baixo, direita. Se apanha o Baba (ou o Baba entra nele), o Baba morre.
+Este código foi-nos dado pelo agente de IA.
+
+
+
+2. Correções e Sugestões
+Ao longo do projeto fomos partilhando o código e o enunciado com os agentes de AI que foram dando sugestões da
+melhor maneira de tratar esse projeto e de melhores práticas de programação.
+À medida que implementávamos o jogo e que não estávamos a conseguir realizar as tarefas necessárias,
+recorremos à IA para nos corrigir os pequenos trechos de código que faziam com que as funções do jogo não
+corressem da maneira correta.
+
+
+
+3. Classe Rules
+Após a finalização do projeto, e para obter possíveis otimizações, foi-nos proposto a criação da classe Rules.
+Originalmente, todo este código estava na classe Room. Em concreto, na nova classe Rules temos um
+atributo “List<WordType> list” que facilita a implementação do reinício de nível se houvesse contradições.
+Esta nova classe contém 4 métodos “update(Room room), checkSentence(Room room, Point2D before, Point2D after),
+isActive(WordType type) e hasContradiction()”.
+A implementação de código para a verificação das condições pertencentes ao jogo também foi conseguida através
+de sugestões e ideias dadas pela IA.
+
+
+
+Agentes de IA utilizados: -ChatGPT
+-Gemini Hydrogen
+-Claude Sonnet 5.5

@@ -105,7 +105,7 @@ public class GameEngine implements Observer {
         lastTickProcessed++;
     }
 
-    // da update ao qeu vemos no mapa
+    // da update ao que vemos no mapa
     public void updateGUI() {
         if (currentRoom != null) {
             ImageGUI.getInstance().clearImages();

@@ -1,7 +1,6 @@
 package objects;
 
 import pt.iscte.poo.game.Room;
-import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
 public class Plane extends GameObject{
@@ -37,6 +36,7 @@ public class Plane extends GameObject{
             // ativa a bomb a cada 3 movimentos
             bomb.onPushed(true);
         }
+        if(!r.isWithinBounds(p)) r.removeObject(this);
     }
 
 

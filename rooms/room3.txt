@@ -1,33 +1,28 @@
 23,17
 XXXXXXXXXXXXXXXXXXXXXXX
-X   g   X       X     X
-X       X   g   X  g  X
-X   g   X   H   X     X
-X       X       X     X
-X  g    X   g   X  g  X
-XXXX XXXX       XXXXXXX
-X       X       X     X
-X   g   H   g   X     X
-X       X       X  g  X
-X  g    X       X     X
-X       XXXX XXXX     X
-X   g   X       X     X
-X       X       X  g  X
-X  g    X       X     X
-X       X       X     X
+X         XXXXXX      X
+X  g      XXXXXX      X
+X         XXXXXX      X
+X    g    XXXXXX      X
+X         XXXXXX      X
+X      X  XXXXXX      X
+X XXXX X  XXXXXX      X
+X X  X X  XXXXXX      X
+X XXXX X  XXXXXX      X
+X      X  XXXXXX      X
+X         XXXXXXXXXXX X
+X    g    XXXXXX      X
+X         XXXXXX  g   X
+X  g      XXXXXX      X
+X         XXXXXX      X
 XXXXXXXXXXXXXXXXXXXXXXX
 
-baba,2,2,r
-wordBox,2,4
-wordIs,3,4
-wordMove,4,4
-wordStop,2,14
-box,4,6
-box,6,8
-ghost,14,2,l
-bomb,10,9
-rock,11,13
-acid,12,13
-wordWin,14,14
-box,19,5
-flag,19,2
+baba,3,8,r
+button,4,8
+monster,1,8
+plane,0,6
+wordBox,17,2
+wordIs,18,2
+wordMove,19,2
+box,21,11
+flag,19,14

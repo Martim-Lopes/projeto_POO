@@ -54,7 +54,7 @@ public class Room {
     }
 
     public List<GameObject> getObjects() {
-        return objects;
+        return new ArrayList<>(objects);
     }
 
     public static Room readRoom(File f) {
@@ -111,7 +111,7 @@ public class Room {
 
     public List<GameObject> getObject(Point2D position) {
         List<GameObject> get = new ArrayList<>();
-        for (GameObject obj : objects) {
+        for (GameObject obj : new ArrayList<>(objects)) {
             if (obj.getPosition().equals(position) && !(obj instanceof Dirt)) {
                 get.add(obj);
             }
@@ -157,7 +157,7 @@ public class Room {
     }
 
     public void moveGhosts(Direction playerDir) {
-        for (GameObject obj : objects) {
+        for (GameObject obj : new ArrayList<>(objects)) {
             if (obj instanceof Ghost) {
                 ((Ghost) obj).move(playerDir, this);
             }
@@ -239,7 +239,7 @@ public class Room {
     }
 
     public void activatePlane(){
-        for (GameObject obj : objects){
+        for (GameObject obj : new ArrayList<>(objects)){
             if(obj instanceof Plane){
                 ((Plane) obj).setActive();
             }
@@ -265,7 +265,7 @@ public class Room {
 
     // A funcao apply fica no room para ser mais facil atualizar as propriedades dos objetos
     private void applyRuleToBoxes() {
-        for (GameObject obj : objects) {
+        for (GameObject obj : new ArrayList<>(objects)) {
             if (obj instanceof Box box) {
                 box.setPassable(true);
                 box.setPushable(false);
@@ -293,7 +293,7 @@ public class Room {
     // a cada tick o monstro mexe se e verifca se a bomba foi ativada
 
     public void onTick() {
-        for (GameObject obj : objects) {
+        for (GameObject obj : new ArrayList<>(objects)) {
             if (obj instanceof Bomb) {
                 ((Bomb) obj).ticks(this);
             } else if (obj instanceof Monster) {

@@ -111,7 +111,7 @@ public class GameEngine implements Observer {
 
     private void updateStatusMessage() {
         long seconds = Duration.between(start, Instant.now()).getSeconds();
-        ImageGUI.getInstance().setStatusMessage("Level " + level + " | Movimentos: " + moves + " | Total; " + totalMoves + " | R: reiniciar | Tempo: " + seconds);
+        ImageGUI.getInstance().setStatusMessage("Level " + level + " | Movimentos: " + moves + " | Total: " + totalMoves + " | R: reiniciar | Tempo: " + seconds);
     }
 
     public Baba getPlayer() {
@@ -181,6 +181,7 @@ public class GameEngine implements Observer {
             sb.append(i + 1).append(". ").append(scores.get(i)).append("\n");
         }
         ImageGUI.getInstance().showMessage("Highscores", sb.toString());
+        lastTickProcessed = ImageGUI.getInstance().getTicks();
     }
 
     private void handleVictory() {

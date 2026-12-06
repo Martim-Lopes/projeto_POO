@@ -1,7 +1,5 @@
 package pt.iscte.poo.game;
 
-import java.sql.Time;
-
 public class PlayerScore implements Comparable<PlayerScore>{
 
     private final String name;

@@ -71,8 +71,12 @@ public class Room {
             if (s.length != 2) {
                 throw new IllegalArgumentException("Dimensoes invalidas em: " + f.getName());
             }
-            r.cols = Integer.parseInt(s[0].trim());
-            r.rows = Integer.parseInt(s[1].trim());
+            try {
+                r.cols = Integer.parseInt(s[0].trim());
+                r.rows = Integer.parseInt(s[1].trim());
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("Dimensoes nao numericas em: " + f.getName(), e);
+            }
             if (r.cols <= 0 || r.rows <= 0) {
                 throw new IllegalArgumentException("Dimensoes tem de ser positivas em: " + f.getName());
             }
@@ -89,6 +93,9 @@ public class Room {
                 if (line.isBlank()) {
                     break;
                 }
+                if (line.length() != r.cols) {
+                    throw new IllegalArgumentException("Linha " + j + " com largura invalida em: " + f.getName());
+                }
                 for (int i = 0; i < line.length(); i++) {
                     char c = line.charAt(i);
                     MapElements elements = MapElements.fromChar(c);
@@ -97,6 +104,9 @@ public class Room {
                     }
                 }
                 j++;
+            }
+            if (j != r.rows) {
+                throw new IllegalArgumentException("Numero de linhas invalido em: " + f.getName());
             }
             while (sc.hasNextLine()) {
                 String line = sc.nextLine().trim();
@@ -118,7 +128,7 @@ public class Room {
             }
             r.updateRules();
         } catch (FileNotFoundException e) {
-            ImageGUI.getInstance().showMessage("Erro", "Erro ao ler o quarto: " + f.getName());
+            throw new IllegalArgumentException("Erro ao ler o quarto: " + f.getName(), e);
         }
         return r;
     }

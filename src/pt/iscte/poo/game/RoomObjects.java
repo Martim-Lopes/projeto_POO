@@ -125,8 +125,14 @@ public enum RoomObjects {
             throw new IllegalArgumentException("Linha de objeto invalida: " + line);
         }
         String type = parts[0].trim();
-        int x = Integer.parseInt(parts[1].trim());
-        int y = Integer.parseInt(parts[2].trim());
+        int x;
+        int y;
+        try {
+            x = Integer.parseInt(parts[1].trim());
+            y = Integer.parseInt(parts[2].trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Coordenadas invalidas na linha: " + line, e);
+        }
         String direction = (parts.length >= 4) ? parts[3].trim() : null;
         RoomObjects objectType = fromString(type);
         return objectType.create(new Point2D(x, y), direction);

@@ -19,7 +19,7 @@ public class Plane extends GameObject{
     }
 
     public void ticks(Room r) {
-        if (!r.getObjects().contains(this) || !isActive) {
+        if (r == null || !isActive || !r.getObjects().contains(this)) {
             return;
         }
         ticksSinceStep++;
@@ -27,18 +27,20 @@ public class Plane extends GameObject{
             return;
         }
         ticksSinceStep = 0;
-        Point2D p = getPosition();
-        setPosition(new Point2D(p.getX() + 1, p.getY()));
+        Point2D current = getPosition();
+        Point2D next = new Point2D(current.getX() + 1, current.getY());
+        if (!r.isWithinBounds(next)) {
+            r.removeObject(this);
+            return;
+        }
+
+        setPosition(next);
         steps++;
-        if(steps % 3 == 0){
-            Bomb bomb = new Bomb(p);
+        // ativa a bomba a cada tres movimentos
+        if (steps % 3 == 0) {
+            Bomb bomb = new Bomb(current);
             r.addObject(bomb);
-            // ativa a bomb a cada 3 movimentos
             bomb.onPushed(true);
         }
-        if(!r.isWithinBounds(p)) r.removeObject(this);
     }
-
-
-
 }

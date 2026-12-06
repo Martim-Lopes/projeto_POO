@@ -32,6 +32,12 @@ de sugestões e ideias dadas pela IA.
 
 
 
+4. README
+Utilização de AI para melhoria visual do readme. Utilização do tipo de ficheiro .md em vez de .txt.
+Esta melhoria torna o ficheiro muito mais fácil de ler e muito mais apelativo principalmente no github.
+
+
+
 Agentes de IA utilizados: -ChatGPT
 -Gemini Hydrogen
 -Claude Sonnet 5.5

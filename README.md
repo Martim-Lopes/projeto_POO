@@ -59,7 +59,7 @@ Interactive  onPlayerEnter (o que acontece quando a Baba entra no objeto)
 - **`GameObject`** guarda posição, imagem e camada de desenho, e define `isPassable()` (por defeito `true`). Quem bloqueia a passagem sobrepõe-no.
 - **`WordObject`** evita repetir o código das 5 palavras e guarda o seu `WordType`.
 - **`Pushable`**: o `Room` e o Baba só falam com esta interface, sem saber o tipo concreto. Cada objeto decide o que lhe acontece num buraco (`onFallInHole`).
-- **`Interactive`**: o `Hole`, a `Flag`, a `Box` (com `WIN`), o `Ghost`, o `Monster` e o `Button` decidem sozinhos o que fazem à Baba quando ela os toca.
+- **`Interactive`**: o `Hole`, a `Flag`, a `Box` (com `WIN`), o `Ghost`, o `Monster`, `o Acid` e o `Button` decidem sozinhos o que fazem à Baba quando ela os toca.
 
 ### Classes do motor (`pt.iscte.poo.game`)
 

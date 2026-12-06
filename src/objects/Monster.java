@@ -32,7 +32,7 @@ public class Monster extends GameObject implements Interactive {
     }
 
     // o room chama o onTick tal como na bomba
-    public void onTick(Room room) {
+    public void ticks(Room room) {
         // if para ver se o monstro esta no mapa
         if (!room.getObjects().contains(this)) {
             return;

@@ -37,6 +37,9 @@ public class Bomb extends GameObject implements Pushable {
     // Se for empurrada indiretamente por outros objetos, o rastilho não acende.
 
     public void ticks(Room r) {
+        if (!r.getObjects().contains(this)) {
+            return;
+        }
         if (!lit) return;
         ticksToExplode--;
         switch (ticksToExplode) {

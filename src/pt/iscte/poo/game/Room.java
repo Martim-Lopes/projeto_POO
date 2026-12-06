@@ -157,7 +157,7 @@ public class Room {
     }
 
     public void moveGhosts(Direction playerDir) {
-        for (GameObject obj : new ArrayList<>(objects)) {
+        for (GameObject obj : objects) {
             if (obj instanceof Ghost) {
                 ((Ghost) obj).move(playerDir, this);
             }
@@ -285,11 +285,13 @@ public class Room {
     // a cada tick o monstro mexe se e verifca se a bomba foi ativada
 
     public void onTick() {
-        for (GameObject obj : new ArrayList<>(objects)) {
+        for (GameObject obj : objects) {
             if (obj instanceof Bomb) {
                 ((Bomb) obj).ticks(this);
             } else if (obj instanceof Monster) {
-                ((Monster) obj).onTick(this);
+                ((Monster) obj).ticks(this);
+            } else if (obj instanceof Plane) {
+                ((Plane) obj).ticks(this);
             }
         }
     }

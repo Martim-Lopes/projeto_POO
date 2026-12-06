@@ -87,6 +87,18 @@ public enum RoomObjects {
         @Override
         public GameObject create(Point2D position, String direction) {return new Monster(position);
         }
+    },
+    PLANE("plane"){
+        @Override
+        public GameObject create(Point2D position, String direction) {
+            return new Plane(position);
+        }
+    },
+    BUTTON("button"){
+        @Override
+        public GameObject create(Point2D position, String direction) {
+            return new Button(position);
+        }
     };
 
     private final String tag;

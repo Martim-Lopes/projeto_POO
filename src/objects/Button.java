@@ -12,6 +12,6 @@ public class Button extends GameObject implements Interactive{
 
     @Override
     public void onPlayerEnter(Room room) {
-        room.active
+        room.activatePlane();
     }
 }

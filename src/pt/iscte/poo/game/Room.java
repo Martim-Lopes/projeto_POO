@@ -238,6 +238,14 @@ public class Room {
         }
     }
 
+    public void activatePlane(){
+        for (GameObject obj : objects){
+            if(obj instanceof Plane){
+                ((Plane) obj).setActive();
+            }
+        }
+    }
+
     // Parte das palavras
 
     public WordObject getWordAt(Point2D position) {

@@ -6,7 +6,7 @@ import pt.iscte.poo.utils.Point2D;
 
 public class Plane extends GameObject{
 
-    private boolean isActive;
+    private boolean isActive = false;
     private int ticksSinceStep = 0;
     private static final int TICKS_PER_STEP = 1;
     private int steps;
@@ -15,8 +15,12 @@ public class Plane extends GameObject{
         super(position, "plane", 30);
     }
 
+    public void setActive(){
+        isActive = true;
+    }
+
     public void ticks(Room r) {
-        if (!r.getObjects().contains(this)) {
+        if (!r.getObjects().contains(this) || !isActive) {
             return;
         }
         ticksSinceStep++;

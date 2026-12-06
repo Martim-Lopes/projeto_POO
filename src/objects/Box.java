@@ -46,6 +46,7 @@ public class Box extends GameObject implements Pushable, Interactive {
         }
     }
 
+
     @Override
     public void onFallInHole(Hole hole, Room room) {
         room.addObject(new BoxInHole(this.getPosition()));

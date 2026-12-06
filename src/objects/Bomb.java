@@ -30,17 +30,11 @@ public class Bomb extends GameObject implements Pushable {
         return true;
     }
 
-
-    //Bomb: e móvel e o seu rastilho acende quando o jogador a empurra diretamente. Explode ao
-    //final de 10 ticks, removendo-se a si e a todos os objetos nas oito posições adjacentes (Wall
-    //passa a CrackedWall). Enquanto o rastilho arde, pode continuar a ser empurrada.
-    // Se for empurrada indiretamente por outros objetos, o rastilho não acende.
-
+    // funcao chamada a cada tick para atulizar a bomba ou para ver se ela esta ativa
     public void ticks(Room r) {
-        if (!r.getObjects().contains(this)) {
+        if (!r.getObjects().contains(this) || !lit){
             return;
         }
-        if (!lit) return;
         ticksToExplode--;
         switch (ticksToExplode) {
             case (9):
@@ -64,6 +58,7 @@ public class Bomb extends GameObject implements Pushable {
         }
     }
 
+    //funcao que diz se a bomba foi emupurrada diretamente pelo player
     @Override
     public void onPushed(boolean direct) {
         if (direct && !lit) {
@@ -72,6 +67,7 @@ public class Bomb extends GameObject implements Pushable {
         }
     }
 
+    // funcao explodiar a bomba, remover os objetos, matar o baba e colocar wall para cracked wall
     private void explode(Room r) {
         List<Point2D> pontos = this.getPosition().getWideNeighbourhoodPoints();
         r.removeObject(this);

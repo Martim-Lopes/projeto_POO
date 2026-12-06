@@ -1,7 +1,6 @@
 package pt.iscte.poo.game;
 
 import objects.*;
-import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
 
 public enum MapElements {
@@ -39,6 +38,7 @@ public enum MapElements {
 
     public abstract GameObject create(Point2D position);
 
+    // devolve o determinado elemento de acordo com o caracter presente no mapa
     public static MapElements fromChar(char c) {
         for (MapElements s : values()) {
             if (s.symbol == c) {

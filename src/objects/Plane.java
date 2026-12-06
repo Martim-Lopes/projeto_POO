@@ -18,6 +18,7 @@ public class Plane extends GameObject{
         isActive = true;
     }
 
+    // move o aviao e manda as bombas
     public void ticks(Room r) {
         if (r == null || !isActive || !r.getObjects().contains(this)) {
             return;

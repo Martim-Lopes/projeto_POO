@@ -40,6 +40,7 @@ public abstract class GameObject implements ImageTile {
         return layer;
     }
 
+    //talvez pudesse ser uma interface
     public boolean isPassable() {
         return true;
     }

@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import objects.*;
-import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
@@ -147,6 +146,7 @@ public class Room {
         return get;
     }
 
+    // verifica se esta dentro do mapa e se o objeto e passavel
     public boolean canMove(Point2D position) {
         if (!isWithinBounds(position)) {
             return false;
@@ -159,6 +159,7 @@ public class Room {
         return true;
     }
 
+    // ve se o fantasma pode passar
     public boolean canGhostPass(Point2D position) {
         if (!isWithinBounds(position)) {
             return false;
@@ -171,6 +172,7 @@ public class Room {
         return true;
     }
 
+    // trata das interacoes do fantas. matar o player e matar o ghost se ele entrar num buraco
     public void handleGhostInteractions(Ghost ghost) {
         for (GameObject obj : getObject(ghost.getPosition())) {
             if (obj instanceof Hole) {
@@ -184,6 +186,7 @@ public class Room {
         }
     }
 
+    // movimenta o fantasma
     public void moveGhosts(Direction playerDir) {
         for (GameObject obj : new ArrayList<>(objects)) {
             if (obj instanceof Ghost) {
@@ -192,10 +195,12 @@ public class Room {
         }
     }
 
+    // verifica se esta dentro do mapa
     public boolean isWithinBounds(Point2D p) {
         return p.getX() >= 0 && p.getX() < cols && p.getY() >= 0 && p.getY() < rows;
     }
 
+    // retorna objetos que se podem empurrar
     public Pushable getPushableObject(Point2D position) {
         for (GameObject obj : getObject(position)) {
             if (obj instanceof Pushable) {
@@ -207,14 +212,17 @@ public class Room {
         return null;
     }
 
+    // verifica se podemos empurrar o objeto
     public boolean canPush(Point2D position) {
         return getPushableObject(position) != null;
     }
 
+    // da a vitoria ao player
     public void setWin(boolean win) {
         this.win = win;
     }
 
+    // ve se este mapa foi vencido
     public boolean isWin() {
         if (player == null || !player.isAlive()) {
             return false;
@@ -222,6 +230,7 @@ public class Room {
         return win;
     }
 
+    // mata o player
     public void killPlayer() {
         if (player != null) {
             player.kill();
@@ -229,6 +238,7 @@ public class Room {
         }
     }
 
+    // faz acontecer as interacoes dos objetos
     public void triggerInteractions(Point2D position) {
         for (GameObject obj : getObject(position)) {
             if (obj instanceof Interactive) {
@@ -237,6 +247,7 @@ public class Room {
         }
     }
 
+    // trata dos acontecimentos do buraco
     public void handleHoleInteractions(List<Pushable> pushedObjs) {
         for (Pushable pushed : pushedObjs) {
             for (GameObject atPos : getObject(pushed.getPosition())) {
@@ -248,6 +259,7 @@ public class Room {
         }
     }
 
+    // trata dos acontecimentos do fantasma
     public void handleAcidInteractions(List <Pushable> pushedObjs) {
         for(Pushable p : pushedObjs) {
             if(!(p instanceof Acid)){
@@ -266,6 +278,8 @@ public class Room {
         }
     }
 
+
+    // funcao para o aviao comecar a andar
     public void activatePlane(){
         for (GameObject obj : new ArrayList<>(objects)){
             if(obj instanceof Plane){
@@ -312,6 +326,7 @@ public class Room {
         }
     }
 
+    // verifica se ha contradicoes
     public boolean hasContradiction() {
         return rules.hasContradiction();
     }

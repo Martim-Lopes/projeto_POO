@@ -15,6 +15,9 @@ public class Baba extends GameObject {
     public Baba(Point2D position, String direction) {
         super(position, "baba-" + direction, 25);
         this.direction = direction;
+        if (direction == null || !List.of("u", "d", "l", "r").contains(direction)) {
+            throw new IllegalArgumentException("Direcao invalida: " + direction);
+        }
     }
 
     @Override
@@ -63,6 +66,7 @@ public class Baba extends GameObject {
                     break;
                 }
             }
+            // impedir empurrar mais de duas palavras ao mesmo tempo
             if (push instanceof WordObject) {
                 consecutiveWords++;
                 if (consecutiveWords > 1) {

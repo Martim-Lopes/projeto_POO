@@ -119,6 +119,7 @@ public enum RoomObjects {
         throw new IllegalArgumentException("Objeto desconhecido no ficheiro: " + tag);
     }
 
+    // cria os objetos dada uma linha do ficheiro do mapa
     public static GameObject createFromLine(String line) {
         String[] parts = line.split(",");
         if (parts.length < 3) {

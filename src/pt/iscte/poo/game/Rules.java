@@ -49,8 +49,10 @@ public class Rules {
 
     // ver se tem alguma contradição. Por exemplo a caixa ser move e stop
     // se houver mais opções de contradição é só adicionar aqui
+    // acho que podiamos so colocar se a lista tiver mais de 3 palavras
     public boolean hasContradiction() {
         return (isActive(WordType.STOP) && isActive(WordType.MOVE))
-                || (isActive(WordType.MOVE) && isActive(WordType.WIN));
+                || (isActive(WordType.MOVE) && isActive(WordType.WIN))
+                || (isActive(WordType.STOP) && isActive(WordType.WIN));
     }
 }

@@ -105,6 +105,7 @@ public class GameEngine implements Observer {
         lastTickProcessed++;
     }
 
+    // da update ao qeu vemos no mapa
     public void updateGUI() {
         if (currentRoom != null) {
             ImageGUI.getInstance().clearImages();
@@ -113,6 +114,7 @@ public class GameEngine implements Observer {
         }
     }
 
+    // da update a mensagem que aparece em cima na janela do jogo
     private void updateStatusMessage() {
         long seconds = Duration.between(start, Instant.now()).getSeconds();
         ImageGUI.getInstance().setStatusMessage("Level " + level + " | Movimentos: " + moves + " | Total: " + totalMoves + " | R: reiniciar | Tempo: " + seconds);
@@ -126,6 +128,7 @@ public class GameEngine implements Observer {
         return currentRoom;
     }
 
+    // reinicia um nivel e imprime ou nao uma mensagem com um aviso, por exemplo que morreste
     public void restart(String messageTitle, String message, Boolean printMsg) {
         if (printMsg) {
             updateGUI();
@@ -141,6 +144,7 @@ public class GameEngine implements Observer {
         loadLevel(this.level);
     }
 
+    // faz o registo do tempo no ficheiro dos scores
     private void registTime() {
         long seconds = Duration.between(start, Instant.now()).getSeconds();
         String nome = ImageGUI.getInstance().askUser("Insira o seu nome:");
@@ -188,6 +192,7 @@ public class GameEngine implements Observer {
         lastTickProcessed = ImageGUI.getInstance().getTicks();
     }
 
+    // da conta da vitoria
     private void handleVictory() {
         if (!currentRoom.isWin()) {
             return;

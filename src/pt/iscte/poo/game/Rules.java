@@ -23,7 +23,7 @@ public class Rules {
     public void update(Room room) {
         list.clear();
         for (GameObject obj : room.getObjects()) {
-            //procuramos o IS e vemos em cima e baixo e á esquerda e á direita
+            //procuramos o IS e vemos em cima e baixo e a esquerda e a direita
             if (obj instanceof WordObject && ((WordObject) obj).getWordType() == WordType.IS) {
                 Point2D p = obj.getPosition();
                 // vertificar na horinzontal. Atras tem que ter box e a frente uma propriedade

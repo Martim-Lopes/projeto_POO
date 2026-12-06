@@ -16,11 +16,24 @@ public class PlayerScore implements Comparable<PlayerScore>{
 
     //transforma uma linha num playerScore
     public static PlayerScore fromLine(String line) {
+        if (line == null || line.isBlank()) {
+            return null;
+        }
         String[] parts = line.split(";");
         if (parts.length != 3) {
             return null;
         }
-        return new PlayerScore(parts[0].trim(), Long.parseLong(parts[1].trim()), Integer.parseInt(parts[2].trim()));
+        try {
+            String name = parts[0].trim();
+            long seconds = Long.parseLong(parts[1].trim());
+            int moves = Integer.parseInt(parts[2].trim());
+            if (name.isEmpty() || seconds < 0 || moves < 0) {
+                return null;
+            }
+            return new PlayerScore(name, seconds, moves);
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 
     // funcao para escrevermos um playerScore no ficheiro

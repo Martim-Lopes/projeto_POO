@@ -58,13 +58,24 @@ public class Room {
     }
 
     public static Room readRoom(File f) {
+        if (f == null || !f.exists()) {
+            throw new IllegalArgumentException("Ficheiro do nivel nao encontrado: " + f);
+        }
         Room r = new Room();
         r.setName(f.getName());
         try(Scanner sc = new Scanner(f)) {
-
+            if (!sc.hasNextLine()) {
+                throw new IllegalArgumentException("Ficheiro do nivel vazio: " + f.getName());
+            }
             String[] s = sc.nextLine().split(",");
+            if (s.length != 2) {
+                throw new IllegalArgumentException("Dimensoes invalidas em: " + f.getName());
+            }
             r.cols = Integer.parseInt(s[0].trim());
             r.rows = Integer.parseInt(s[1].trim());
+            if (r.cols <= 0 || r.rows <= 0) {
+                throw new IllegalArgumentException("Dimensoes tem de ser positivas em: " + f.getName());
+            }
 
             for (int i = 0; i < r.cols; i++) {
                 for (int j = 0; j < r.rows; j++) {
@@ -93,10 +104,17 @@ public class Room {
                     continue;
                 }
                 GameObject obj = RoomObjects.createFromLine(line);
+                // excessao se o objeto esta dentro do mapa
+                if (!r.isWithinBounds(obj.getPosition())) {
+                    throw new IllegalArgumentException("Objeto fora do mapa: " + line);
+                }
                 r.addObject(obj);
                 if (obj instanceof Baba) {
                     r.player = (Baba) obj;
                 }
+            }
+            if (r.player == null) {
+                throw new IllegalStateException("Nivel sem jogador: " + f.getName());
             }
             r.updateRules();
         } catch (FileNotFoundException e) {

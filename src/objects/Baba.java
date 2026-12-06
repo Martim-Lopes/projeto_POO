@@ -31,7 +31,7 @@ public class Baba extends GameObject {
     }
 
     public boolean move(Direction d, Room room) {
-        if (!alive) {
+        if (!alive || d == null || room == null) {
             return false;
         }
         direction = letterFor(d);

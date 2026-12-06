@@ -14,6 +14,12 @@ public abstract class GameObject implements ImageTile {
         this.position = position;
         this.imageName = imageName;
         this.layer = layer;
+        if (position == null) {
+            throw new IllegalArgumentException("Posicao nao pode ser null");
+        }
+        if (imageName == null || imageName.isBlank()) {
+            throw new IllegalArgumentException("Nome da imagem invalido");
+        }
     }
 
     @Override

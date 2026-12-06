@@ -51,6 +51,10 @@ public class GameEngine implements Observer {
     @Override
     public void update(Observed source) {
 
+        if (currentRoom == null || getPlayer() == null) {
+            return;
+        }
+
         if (ImageGUI.getInstance().wasKeyPressed()) {
             int k = ImageGUI.getInstance().keyPressed();
 
